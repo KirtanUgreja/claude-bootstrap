@@ -14,7 +14,7 @@ Skills, plugins and starter docs: all installed into the project, nothing global
 
 ```bash
 # 1. Get the kit (one time)
-git clone https://github.com/KirtanUgreja/claude-bootstrap.git ~/claude-bootstrap
+gh repo clone KirtanUgreja/claude-bootstrap ~/claude-bootstrap
 ~/claude-bootstrap/setup.sh --link
 
 # 2. Start any new project
@@ -33,9 +33,9 @@ You need these on your machine:
 | Tool | Check | Install |
 |---|---|---|
 | Claude Code | `claude --version` | [claude.com/claude-code](https://claude.com/claude-code) |
-| Git | `git --version` | `xcode-select --install` |
-| Python 3 | `python3 --version` | comes with macOS |
-| Access to this repo | `gh repo view KirtanUgreja/claude-bootstrap` | ask Kirtan to add you |
+| Git + Python 3 | `git --version && python3 --version` | `xcode-select --install` |
+| GitHub CLI, logged in | `gh auth status` | `brew install gh && gh auth login` |
+| Access to this repo | `gh repo view KirtanUgreja/claude-bootstrap` | ask Kirtan to add you (it's private) |
 
 > If `claude-init` says *command not found*, add this to your `~/.zshrc` and open a new terminal:
 > ```bash
@@ -127,3 +127,5 @@ Then commit and push so everyone gets it.
 | A plugin failed to install | Run the command it prints, e.g. `claude plugin install egm@egm --scope project` |
 | Skills don't show up | Restart Claude Code inside the project folder |
 | Claude asks to trust the folder / install plugins | Say **yes**: that's the kit's settings loading |
+| `Repository not found` when cloning | You're not added yet, or not logged in: run `gh auth login` |
+| On Windows | Use WSL (Ubuntu) and run everything inside it |
