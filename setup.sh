@@ -17,7 +17,7 @@
 #   6. launches `claude` in the target
 set -euo pipefail
 
-KIT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+KIT="$(dirname "$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "${BASH_SOURCE[0]}")")"
 TARGET="$PWD"; FORCE=0; START=1
 
 for arg in "$@"; do
@@ -39,7 +39,7 @@ TARGET="$(cd "$TARGET" && pwd)"
 [ "$TARGET" = "$KIT" ] && { echo "Refusing to set up the kit folder itself." >&2; exit 1; }
 command -v claude >/dev/null || { echo "claude CLI not found on PATH." >&2; exit 1; }
 
-RSYNC_MODE=(--ignore-existing); [ "$FORCE" = 1 ] && RSYNC_MODE=()
+RSYNC_MODE=(--ignore-existing); [ "$FORCE" = 1 ] && RSYNC_MODE=(--checksum)  # never empty: bash 3.2 + set -u
 say() { printf '\033[1;36m==>\033[0m %s\n' "$*"; }
 
 say "Setting up $TARGET"
