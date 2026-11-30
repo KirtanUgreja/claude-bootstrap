@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clinic-static-prototype
+expected_outcome: |
+  Static HTML pages in clinic-ui/ (Desktop, patient list, patient record, new appointment form) that open from disk
+  and use the soham-ui CSS, JS, fonts and frame: navy bar with main functions, departments and form IDs, Go-to
+  palette, light/dark/night themes, Desktop work queues, list/record/form patterns from references/screens.md.

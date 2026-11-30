@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: react-crm-port
+expected_outcome: |
+  The Vite + React app in crm-web/ wears the soham-ui look: soham.css imported globally, the frame as the root layout
+  (bar with menus and form IDs, .top row, Go-to palette, theme switch), soham.js behaviour ported to React, and leads
+  list, lead detail and new-lead form built from the screen patterns. npm run build passes.
+context:
+  scaffold_script: place-files.sh
