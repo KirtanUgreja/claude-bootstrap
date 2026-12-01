@@ -163,7 +163,8 @@ The reasons behind the CSS. Follow them in anything you add.
   forms already submitted.
 - **Accessibility.** Skip link, one h1, a label on every control (`.vh` hides it visually), `aria-expanded` on menus,
   `aria-current` on the current screen, tab and step, visible focus, WCAG AA contrast in all three themes (white
-  text on the banner and on `--grad` passes), 44 px targets on touch, reduced motion turns off the entrance
+  on `--grad` is 4.5:1 at the centre; the banner's left end is 3.8:1, enough for its 30 px title but not for small
+  text, so small banner text sits on the darker right; the mint `#34d399` is only for glows, never under text), 44 px targets on touch, reduced motion turns off the entrance
   animation and the KPI lift.
 - **Print.** The frame and tab bar hide themselves, banners print flat, and print is always light. Records that leave the building get a print view.
 

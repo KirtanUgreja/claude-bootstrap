@@ -12,9 +12,10 @@
   --primary: #059669; --primary-2: #047857; --sel: #c6f0dc; --focus-ring: rgba(5, 150, 105, .22);
   --bar: rgba(255, 255, 255, .86); --bar-fg: #40554a; --bar-fg-strong: #10201a; --bar-hover: #eaf2ed;
   --bar-active: #059669; --bar-active-fg: #ffffff; --bar-line: #dfe9e2;
-  --mark-bg: linear-gradient(135deg, #34d399, #059669); --mark-fg: #ffffff;
-  --grad: linear-gradient(135deg, #34d399 0%, #059669 100%);
-  --grad-hero: linear-gradient(110deg, #34d399 0%, #059669 45%, #065f46 100%);
+  --mark-bg: linear-gradient(135deg, #059669, #047857); --mark-fg: #ffffff;
+  /* white text needs 4.5:1: the mint #34d399 gives only 1.9:1, so it stays in the glow, never under text */
+  --grad: linear-gradient(135deg, #059669 0%, #047857 100%);
+  --grad-hero: linear-gradient(110deg, #059669 0%, #047857 45%, #064e3b 100%);
   --card: 0 12px 32px -14px rgba(5, 60, 40, .18), 0 2px 6px -2px rgba(5, 60, 40, .06);
   --glow: 0 10px 24px -8px rgba(5, 150, 105, .6);
   --r-2: 10px; --r-3: 18px; --bar-h: 3.75rem;
@@ -31,12 +32,17 @@
     --primary: #059669; --primary-2: #10b981; --sel: #0f4a38; --focus-ring: rgba(52, 211, 153, .3);
     --bar: rgba(10, 24, 18, .88); --bar-fg: #cde6d8; --bar-fg-strong: #ffffff; --bar-hover: #15291f;
     --bar-active: #059669; --bar-active-fg: #ffffff; --bar-line: #1d3229;
+    --mark-bg: linear-gradient(135deg, #059669, #047857); --mark-fg: #ffffff;
     --card: 0 10px 30px -12px rgba(0, 0, 0, .6); --glow: 0 10px 24px -10px rgba(52, 211, 153, .45);
     --c-green: #0b3b2e; --c-green-fg: #6ee7b7; --c-red: #4a1626; --c-red-fg: #fda4b8;
     --c-amber: #41300d; --c-amber-fg: #fcd34d; --c-blue: #0c3550; --c-blue-fg: #7dd3fc;
   }
   /* night keeps soham's dim warm colours: no glow, flat actions, a brown banner */
-  :root[data-theme="night"] { --card: none; --glow: none; --grad: var(--primary); --grad-hero: linear-gradient(110deg, #5e4428, #2d2216); }
+  :root[data-theme="night"] { --card: none; --glow: none; --grad: var(--primary); --grad-hero: linear-gradient(110deg, #5e4428, #2d2216);
+    --c-green: #23301f; --c-green-fg: #9fc98a; --c-red: #3a1f1c; --c-red-fg: #e8a08f;
+    --c-amber: #3a2d15; --c-amber-fg: #e0b866; --c-blue: #1f2a30; --c-blue-fg: #9fb8c4; }
+  /* no shadows at night, so cards get their hairline back */
+  :root[data-theme="night"] :is(.panel, .kpi, main > .wrap, .facts > div) { border: 1px solid var(--rule-2); }
 }
 
 /* type: bolder, tighter headings and numbers */
@@ -46,10 +52,10 @@ h2, h3 { font-weight: 700; letter-spacing: -.01em; }
 /* top bar: white glass instead of the dark band */
 .bar { backdrop-filter: saturate(1.6) blur(12px); -webkit-backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid var(--bar-line); }
 .mark { border-radius: 10px; box-shadow: var(--glow); }
-.fn-item.here > :is(a, button), .fn-item > a[aria-current=page], .theme button[aria-pressed=true] { background: var(--grad); color: #fff; box-shadow: var(--glow); }
+.fn-item.here > :is(a, button), .fn-item > a[aria-current=page], .theme button[aria-pressed=true] { background: var(--grad); color: var(--on-primary); box-shadow: var(--glow); }
 .goto, .theme { border-radius: 999px; }
 .goto { background: var(--sheet); }
-.bar .av, .who .av { background: var(--grad); color: #fff; }
+.bar .av, .who .av { background: var(--grad); color: var(--on-primary); }
 /* theme switch: the end buttons follow the pill, the middle one stays square */
 .theme button:first-child { border-radius: 999px var(--r-2) var(--r-2) 999px; }
 .theme button:last-child { border-radius: var(--r-2) 999px 999px var(--r-2); }
@@ -112,6 +118,8 @@ main > .head::after { content: ""; position: absolute; z-index: -1; right: -3rem
   background: rgba(255, 255, 255, .08); box-shadow: -9rem 4rem 0 -2rem rgba(255, 255, 255, .06); }
 main > .head h1, main > .head h1 .muted, main > .head .id, main > .head .sub { color: #fff; }
 main > .head .btn:not(.primary) { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .35); color: #fff; }
+/* the primary action must stand out from the banner it sits on: a solid card-coloured button */
+main > .head .btn.primary, main > .head .btn.primary:hover { background: var(--sheet); color: var(--ink); border-color: transparent; box-shadow: none; }
 .desk-head h1 { font-size: 2.125rem; }
 
 /* gentle entrance */
@@ -127,7 +135,7 @@ main > *:nth-child(2) { animation-delay: .04s; } main > *:nth-child(3) { animati
     backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); box-shadow: var(--card); }
   .tabbar a { flex: 1; display: grid; justify-items: center; gap: .125rem; padding: .4375rem 0; border-radius: 16px; color: var(--text-3);
     font-size: .6875rem; font-weight: 600; text-decoration: none; }
-  .tabbar a[aria-current=page] { background: var(--grad); color: #fff; box-shadow: var(--glow); }
+  .tabbar a[aria-current=page] { background: var(--grad); color: var(--on-primary); box-shadow: var(--glow); }
   .tabbar .i { width: 1.25rem; height: 1.25rem; }
   main { padding-bottom: 7.5rem; }
   main > .head { padding: 1.125rem 1.25rem; }
