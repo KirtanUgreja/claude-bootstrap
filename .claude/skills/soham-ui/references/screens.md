@@ -1,7 +1,7 @@
 # soham-ui screen patterns
 
 Markup for every screen type. Each block is what goes inside `<main id="main">` of the frame in `assets/shell.html`
-(plus, for records, the `.top` row's tools). Class names are the API: they are all defined in `assets/soham.css`,
+(plus, for records, the `.top` row's tools). Class names are the API: they are all defined in `assets/soham.css` (skinned by `assets/emerald.css`),
 so a screen needs no CSS of its own. Sample data is a sales/purchase app; swap in your domain.
 
 Contents: 1 List · 2 Document (with approvals) · 3 Record (operational) · 4 Form · 5 Action page · 6 Report ·
@@ -182,7 +182,7 @@ steps as buttons, related lists side by side, then the detail tables.
 
 A full page, never a modal. Fields flow in a grid, label above field. `required` puts the red star on the label by
 itself; help text and errors go after the field. A POST form's own submit button is the page's primary action
-automatically (blue); everything else on the page stays quiet. Say what saving does.
+automatically (the emerald gradient); everything else on the page stays quiet. Say what saving does.
 
 ```html
 <div class="head"><h1>New sales order</h1></div>

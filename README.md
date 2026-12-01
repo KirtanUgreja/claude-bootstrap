@@ -73,7 +73,7 @@ Safe to run again on an existing project: it only adds what's missing.
 
 | Skill | Use it for |
 |---|---|
-| **soham-ui** | Our ERP look: build or restyle admin / back-office screens |
+| **soham-ui** | Our ERP look (emerald skin): build or restyle admin / back-office screens |
 | **improve** | Audit a codebase and write plans for what to fix next |
 | **archify** / **archify-pr** | Architecture & flow diagrams; visual PR walkthroughs |
 | **react-best-practices** | Fast React / Next.js code |

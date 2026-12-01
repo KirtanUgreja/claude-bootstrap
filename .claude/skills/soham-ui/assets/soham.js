@@ -91,6 +91,11 @@
       var sep = document.querySelector("[data-crumb-sep]"); if (sep) sep.hidden = false;
     }
   }
+  // the phone tab bar (emerald skin): the tab whose link is the current screen, or Home on the Desktop
+  var cur = best ? best.pathname + best.search : here;
+  document.querySelectorAll(".tabbar a[href]").forEach(function (a) {
+    if (!a.hasAttribute("data-palette") && a.pathname + a.search === cur) a.setAttribute("aria-current", "page");
+  });
 
   // ---- Back: the page you came from in this tab, opened fresh from the server so it shows what is saved now (the
   // browser's own back button may show an old copy). Forms you submitted are skipped; a reload changes nothing.
@@ -295,7 +300,7 @@
       });
       move(0);
     };
-    openPalette = function () { if (pal.open) return; box.value = ""; render(); pal.showModal(); box.focus(); };
+    openPalette = function (e) { if (e && e.preventDefault) e.preventDefault(); if (pal.open) return; box.value = ""; render(); pal.showModal(); box.focus(); };
     document.querySelectorAll("[data-palette]").forEach(function (b) { b.addEventListener("click", openPalette); });
     box.addEventListener("input", render);
     box.addEventListener("keydown", function (e) {

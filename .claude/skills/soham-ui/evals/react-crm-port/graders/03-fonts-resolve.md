@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The IBM Plex font files referenced by soham.css resolve in the built app
+The font files referenced by soham.css and emerald.css (IBM Plex, Plus Jakarta Sans) resolve in the built app

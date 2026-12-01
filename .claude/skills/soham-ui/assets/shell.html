@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <!-- soham-ui page frame, with the Desktop (home page) as its example body. Opens as-is in a browser next to
-     soham.css, soham.js and fonts/. In an app this becomes the base layout: the bar, the .top row, the dialogs and
+     soham.css, emerald.css, soham.js and fonts/. In an app this becomes the base layout: the bar, the .top row, the dialogs and
      the scripts are the same on every signed-in page; only <title>, the .top contents and <main> change.
      Replace: brand, menus (from one screen registry, filtered by the user's rights), user, and the demo links
      (href="?" and href="?s=CODE") with real routes: Desktop's href is how soham.js knows the home page ("/" in an
@@ -14,8 +14,9 @@
     try { var t = localStorage.getItem("ui.theme");
       if (t === "dark" || t === "night") document.documentElement.setAttribute("data-theme", t);
     } catch (e) {}</script>
-  <link rel="preload" href="fonts/IBMPlexSans-Text-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="soham.css">
+  <link rel="stylesheet" href="emerald.css"><!-- the skin: always after soham.css -->
 </head>
 <body>
 <!-- icons: 24x24, stroke 1.75, round caps and joins, no fill (svg.i). Draw new ones in the same style. -->
@@ -223,13 +224,26 @@
     <!-- messages after an action come first: <p class="flash ok|warning|error" role="status">…</p> -->
 
     <!-- ============ the Desktop: who and where, jump boxes, the user's main screens, then work queues ============ -->
+    <!-- greeting by time of day (morning before 12, afternoon before 17, else evening) + first name -->
     <div class="desk-head">
       <div>
-        <h1>Desktop</h1>
-        <p class="sub">Priya Shah · Sales manager, Approver</p>
+        <h1>Good morning, Priya</h1>
+        <p class="sub">Here is how Acme is doing today · Monday, 30 November 2026 · Head office</p>
       </div>
-      <p class="sub" style="margin:0">Monday, 30 November 2026 · Head office</p>
     </div>
+
+    <!-- 3–5 key numbers for this role, each a link to the list or report behind it. The chip's colour follows the
+         news: green good, red needs action, amber watch, blue neutral. The note says why the number matters. -->
+    <ul class="kpis" aria-label="Key numbers">
+      <li><a class="kpi" href="?s=SR01"><span class="kpi-chip green" aria-hidden="true"><svg class="i"><use href="#i-chart"/></svg></span>
+        <span class="kpi-label">Sales this month</span><span class="kpi-value">₹42.6 L</span><span class="kpi-note good">+8.2% vs 6-month average</span></a></li>
+      <li><a class="kpi" href="?s=SINV"><span class="kpi-chip red" aria-hidden="true"><svg class="i"><use href="#i-wallet"/></svg></span>
+        <span class="kpi-label">Customers owe</span><span class="kpi-value">₹18.1 L</span><span class="kpi-note bad">₹1.8 L is overdue</span></a></li>
+      <li><a class="kpi" href="?s=STOCK"><span class="kpi-chip blue" aria-hidden="true"><svg class="i"><use href="#i-box"/></svg></span>
+        <span class="kpi-label">Stock value</span><span class="kpi-value">₹64.0 L</span><span class="kpi-note">2 items below re-order level</span></a></li>
+      <li><a class="kpi" href="?s=SO"><span class="kpi-chip amber" aria-hidden="true"><svg class="i"><use href="#i-tag"/></svg></span>
+        <span class="kpi-label">Open orders</span><span class="kpi-value">27</span><span class="kpi-note">3 wait for your approval</span></a></li>
+    </ul>
 
     <div class="jump">
       <form method="get" action="?" data-no-save><label class="vh" for="fid">Enter form ID</label>
@@ -306,6 +320,15 @@
     </div>
   </main>
 </div>
+
+<!-- phones only (emerald.css shows it below 40rem): the 3–5 jobs people do most. soham.js marks the current one. -->
+<nav class="tabbar" aria-label="Main jobs">
+  <a href="?"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+  <a href="?s=SO"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg>Orders</a>
+  <a href="?s=STOCK"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg>Stock</a>
+  <a href="?s=RCPT"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg>Receipts</a>
+  <a href="?s=LOV" data-palette><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Go to</a>
+</nav>
 
 <dialog id="help-dlg" aria-labelledby="help-title"><header><span id="help-title">Keys and help</span><form method="dialog"><button class="btn" aria-label="Close" style="width:2.25rem;padding:0"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></form></header>
   <div class="body">

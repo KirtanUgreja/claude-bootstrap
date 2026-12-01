@@ -1,0 +1,137 @@
+/* soham-ui emerald skin: load AFTER soham.css. Tinted canvas, white rounded cards with soft shadows, a white glass
+   bar, emerald gradient actions and screen banners, KPI tiles with icon chips, a phone tab bar, Plus Jakarta Sans.
+   Identifiers stay IBM Plex Mono. Deleting this file and its <link> brings back the plain soham look. */
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; font-display: swap; src: url("fonts/PlusJakartaSans-Latin.woff2") format("woff2"); }
+
+:root {
+  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; --w: 450;
+  --bench: #f4f8f5; --sheet: #ffffff; --sheet-2: #f3f8f5; --hover: #eef6f1; --nav-hover: #e7f1eb;
+  --rule: #dfe9e2; --rule-2: #cfdcd4; --rule-3: #b4c4ba;
+  --text: #10201a; --text-2: #2b3d35; --text-3: #5f7268; --text-4: #74867c;
+  --ink: #047857; --ink-2: #065f46; --ink-wash: #e1f7ee; --ink-line: #a7e3c9;
+  --primary: #059669; --primary-2: #047857; --sel: #c6f0dc; --focus-ring: rgba(5, 150, 105, .22);
+  --bar: rgba(255, 255, 255, .86); --bar-fg: #40554a; --bar-fg-strong: #10201a; --bar-hover: #eaf2ed;
+  --bar-active: #059669; --bar-active-fg: #ffffff; --bar-line: #dfe9e2;
+  --mark-bg: linear-gradient(135deg, #34d399, #059669); --mark-fg: #ffffff;
+  --grad: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  --grad-hero: linear-gradient(110deg, #34d399 0%, #059669 45%, #065f46 100%);
+  --card: 0 12px 32px -14px rgba(5, 60, 40, .18), 0 2px 6px -2px rgba(5, 60, 40, .06);
+  --glow: 0 10px 24px -8px rgba(5, 150, 105, .6);
+  --r-2: 10px; --r-3: 18px; --bar-h: 3.75rem;
+  /* soft chips: icon background / icon colour */
+  --c-green: #e1f7ee; --c-green-fg: #047857; --c-red: #ffe4e9; --c-red-fg: #be123c;
+  --c-amber: #fef3c7; --c-amber-fg: #b45309; --c-blue: #e0f2fe; --c-blue-fg: #0369a1;
+}
+@media screen {
+  :root[data-theme="dark"] {
+    --bench: #07130f; --sheet: #0e1d17; --sheet-2: #12241c; --hover: #15291f; --nav-hover: #15291f;
+    --rule: #1d3229; --rule-2: #284438; --rule-3: #3b5a4c;
+    --text: #ecf8f1; --text-2: #cde6d8; --text-3: #9bb5a7; --text-4: #86a093;
+    --ink: #34d399; --ink-2: #6ee7b7; --ink-wash: #0b3b2e; --ink-line: #17604a;
+    --primary: #059669; --primary-2: #10b981; --sel: #0f4a38; --focus-ring: rgba(52, 211, 153, .3);
+    --bar: rgba(10, 24, 18, .88); --bar-fg: #cde6d8; --bar-fg-strong: #ffffff; --bar-hover: #15291f;
+    --bar-active: #059669; --bar-active-fg: #ffffff; --bar-line: #1d3229;
+    --card: 0 10px 30px -12px rgba(0, 0, 0, .6); --glow: 0 10px 24px -10px rgba(52, 211, 153, .45);
+    --c-green: #0b3b2e; --c-green-fg: #6ee7b7; --c-red: #4a1626; --c-red-fg: #fda4b8;
+    --c-amber: #41300d; --c-amber-fg: #fcd34d; --c-blue: #0c3550; --c-blue-fg: #7dd3fc;
+  }
+  /* night keeps soham's dim warm colours: no glow, flat actions, a brown banner */
+  :root[data-theme="night"] { --card: none; --glow: none; --grad: var(--primary); --grad-hero: linear-gradient(110deg, #5e4428, #2d2216); }
+}
+
+/* type: bolder, tighter headings and numbers */
+h1 { font-size: 1.875rem; font-weight: 800; letter-spacing: -.025em; }
+h2, h3 { font-weight: 700; letter-spacing: -.01em; }
+
+/* top bar: white glass instead of the dark band */
+.bar { backdrop-filter: saturate(1.6) blur(12px); -webkit-backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid var(--bar-line); }
+.mark { border-radius: 10px; box-shadow: var(--glow); }
+.fn-item.here > :is(a, button), .fn-item > a[aria-current=page], .theme button[aria-pressed=true] { background: var(--grad); color: #fff; box-shadow: var(--glow); }
+.goto, .theme { border-radius: 999px; }
+.goto { background: var(--sheet); }
+.bar .av, .who .av { background: var(--grad); color: #fff; }
+/* theme switch: the end buttons follow the pill, the middle one stays square */
+.theme button:first-child { border-radius: 999px var(--r-2) var(--r-2) 999px; }
+.theme button:last-child { border-radius: var(--r-2) 999px 999px var(--r-2); }
+
+/* cards: rounded, shadowed, no hard borders */
+.panel, .kpi, .wrap, dialog { border-radius: var(--r-3); }
+.panel, .kpi, main > .wrap { border-color: transparent; box-shadow: var(--card); }
+.panel > header { border-bottom-color: var(--rule); padding: .875rem 1.125rem; }
+/* side-by-side cards share one height; an empty queue is a slim full-width strip, not a tall blank card */
+.queues { align-items: stretch; }
+.queues > .panel { display: flex; flex-direction: column; }
+.queues:has(> [data-n="0"]) { grid-template-columns: 1fr; }
+
+/* KPI tiles: the Desktop's top row of 3–5 key numbers, each linking to the list or report behind it */
+.kpis { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem; }
+.kpis > li { display: flex; } .kpis > li > .kpi { flex: 1; }
+.kpi { position: relative; container-type: inline-size; display: grid; align-content: start; gap: .25rem; padding: 1.125rem 1.25rem; min-height: 6.5rem;
+  background: var(--sheet); border: 1px solid transparent; color: var(--text); text-decoration: none;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.kpi:hover { transform: translateY(-2px); }
+.kpi-label { font-size: .8125rem; color: var(--text-3); padding-right: 2.75rem; }
+.kpi-value { font-size: 2rem; font-weight: 800; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.kpi-note { display: flex; align-items: center; gap: .3125rem; font-size: .8125rem; color: var(--text-2); }
+.kpi-note.good { color: var(--ok); } .kpi-note.bad { color: var(--bad); }
+.kpi-chip { position: absolute; right: 1rem; top: 1rem; width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; }
+.kpi-chip .i { width: 1.125rem; height: 1.125rem; }
+.kpi-chip.green { background: var(--c-green); color: var(--c-green-fg); }
+.kpi-chip.red { background: var(--c-red); color: var(--c-red-fg); }
+.kpi-chip.amber { background: var(--c-amber); color: var(--c-amber-fg); }
+.kpi-chip.blue { background: var(--c-blue); color: var(--c-blue-fg); }
+@container (max-width: 15rem) { .kpi-value { font-size: 1.375rem; } .kpi-chip { width: 1.875rem; height: 1.875rem; right: .625rem; top: .625rem; }
+  .kpi-chip .i { width: .9375rem; height: .9375rem; } .kpi-label { padding-right: 2.125rem; } }
+
+/* tables: small caps headers, green row hover, action cells stay real cells so buttons line up with their row */
+thead th { font-size: .6875rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); background: var(--sheet-2); }
+tbody tr:hover > td { background: var(--hover); }
+tbody td { vertical-align: middle; }
+td.acts { display: table-cell; vertical-align: middle; text-align: right; }
+td.acts > * + * { margin-left: .375rem; }
+
+/* buttons and fields: rounder; primary is the emerald gradient with a glow */
+button, .btn, ul.actions a { border-radius: var(--r-2); }
+form[method=post] button:not([type=button]):not(.quiet):not(.danger), .btn.primary, input[type=submit] {
+  background: var(--grad); border-color: transparent; box-shadow: var(--glow); }
+form[method=post] button:not([type=button]):not(.quiet):not(.danger):hover, .btn.primary:hover { filter: brightness(1.06); background: var(--grad); }
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=submit]):not([type=hidden]), select, textarea { border-radius: var(--r-2); }
+
+/* status labels: soft pills (still icon + word) */
+.status { border-radius: 999px; padding: 0 .625rem 0 .5625rem; font-weight: 600; }
+
+/* key facts: a row of small cards */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem; }
+.facts > div { background: var(--sheet); border-radius: 14px; box-shadow: var(--card); padding: .75rem 1rem; }
+.facts dd { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; }
+
+/* every screen title sits in a gradient banner; the Desktop's .desk-head greeting stays plain */
+main > .head { position: relative; overflow: hidden; align-items: center; padding: 1.375rem 1.75rem; border-radius: var(--r-3);
+  background: var(--grad-hero); color: #fff; box-shadow: var(--glow); isolation: isolate; }
+main > .head::after { content: ""; position: absolute; z-index: -1; right: -3rem; top: -5rem; width: 14rem; height: 14rem; border-radius: 50%;
+  background: rgba(255, 255, 255, .08); box-shadow: -9rem 4rem 0 -2rem rgba(255, 255, 255, .06); }
+main > .head h1, main > .head h1 .muted, main > .head .id, main > .head .sub { color: #fff; }
+main > .head .btn:not(.primary) { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .35); color: #fff; }
+.desk-head h1 { font-size: 2.125rem; }
+
+/* gentle entrance */
+main > * { animation: rise .45s var(--ease) backwards; } /* not "both": a kept transform traps fixed bars inside */
+main > *:nth-child(2) { animation-delay: .04s; } main > *:nth-child(3) { animation-delay: .08s; } main > *:nth-child(4) { animation-delay: .12s; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* phones: floating tab bar of the 3–5 jobs people do most */
+.tabbar { display: none; }
+@media (max-width: 40rem) {
+  .tabbar { display: flex; position: fixed; z-index: 58; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom));
+    justify-content: space-around; padding: .375rem; border-radius: 22px; background: var(--bar); border: 1px solid var(--rule);
+    backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); box-shadow: var(--card); }
+  .tabbar a { flex: 1; display: grid; justify-items: center; gap: .125rem; padding: .4375rem 0; border-radius: 16px; color: var(--text-3);
+    font-size: .6875rem; font-weight: 600; text-decoration: none; }
+  .tabbar a[aria-current=page] { background: var(--grad); color: #fff; box-shadow: var(--glow); }
+  .tabbar .i { width: 1.25rem; height: 1.25rem; }
+  main { padding-bottom: 7.5rem; }
+  main > .head { padding: 1.125rem 1.25rem; }
+  h1, .desk-head h1 { font-size: 1.5rem; }
+}
+@media print { .tabbar { display: none !important; } main > .head { background: none; color: inherit; box-shadow: none; } main > .head * { color: inherit !important; } }
+@media (prefers-reduced-motion: reduce) { main > * { animation: none; } .kpi:hover { transform: none; } }
