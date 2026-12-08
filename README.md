@@ -135,6 +135,8 @@ Safe to run again on an existing project: it only adds what's missing.
 
 ### Skills
 
+> 🎨 **UI looks:** see [UI-STYLES.md](UI-STYLES.md) for a GIF and screenshots of each one before you pick.
+
 | Skill | Use it for |
 |---|---|
 | **obsidian-dashboard** | Dashboards and admin apps in the ObsidianUI look: animated numbers, KPI cards, bar / area / donut / ranking / meter charts, details panel, dark mode. Includes a chart reference with screenshots |
@@ -178,6 +180,7 @@ the install prompt again.
 |---|---|
 | Add a starter doc | Drop it in `init-things/` |
 | Add a skill | Add its folder to `.claude/skills/` |
+| Add a UI skill (a look) | Same, **plus** a GIF, screenshots and a section in [UI-STYLES.md](UI-STYLES.md#-adding-a-new-ui-style-required). Required: see `CLAUDE.md` |
 | Remove a skill | Delete its folder from `.claude/skills/` |
 | Add / remove a plugin | Edit `enabledPlugins` and `extraKnownMarketplaces` in `.claude/settings.json` |
 
