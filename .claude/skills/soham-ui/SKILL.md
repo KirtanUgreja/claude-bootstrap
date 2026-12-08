@@ -9,7 +9,7 @@ Our ERP's interface, packaged for reuse, in two layers:
 
 - `soham.css` is the structure: one bar of main functions across the top, fly-out menus, Go to, keyboard, tables,
   forms, records, status labels, three themes. It is built for people who work in the app all day.
-- `emerald.css` is the skin on top, the look of our current ERP (the Acme Fabrics build, Dec 2026): a green-
+- `emerald.css` is the skin on top, the look of our current ERP (a client ERP build, Dec 2026): a green-
   tinted canvas, white cards with 18 px corners and soft shadows, a white glass bar, emerald gradient on the primary
   action and the current menu entry, every screen title in a gradient banner, a Desktop that greets the user and
   shows KPI tiles with coloured icon chips above the work queues, status pills, and a floating tab bar on phones.
@@ -189,8 +189,8 @@ at least 4.5:1, `--edge` at least 3:1. Change the typeface only if the brand req
 - Hard-code colours or fonts in a screen, or show a status by colour alone.
 - Paginate with page-number widgets or infinite scroll. Cap the list and say so.
 
-Source: soham.css is the Acme Health ERP (`erp/core/templates/core/_app.css` and `base.html`), Nov 2026; emerald.css
-is the Acme Fabrics ERP demo (`demo/app/emerald.css`), Dec 2026, minus its demo-only screens (quote calculator,
+Source: soham.css is our first ERP (`erp/core/templates/core/_app.css` and `base.html`), Nov 2026; emerald.css
+is a later client ERP demo (`demo/app/emerald.css`), Dec 2026, minus its demo-only screens (quote calculator,
 weighing scale, charts, guided tour) and plus the KPI tile base styles. Changed in the soham.css port:
 generic comments, a relative font path, the Desktop styles moved into the stylesheet, the checkbox field width, and
 the focal queue count using `--primary` so it keeps its contrast in dark and night.
