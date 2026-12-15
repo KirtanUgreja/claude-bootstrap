@@ -25,6 +25,14 @@ body { background: #f6f6f7; -webkit-font-smoothing: antialiased; }
 .obsidian-analytics-dashboard .rail-brand, .obsidian-analytics-dashboard .rail-logo-custom { height: 30px; }
 .obsidian-analytics-dashboard .rail-logo-custom { width: 30px; }
 .obsidian-analytics-dashboard .rail-nav { margin-top: 16px; }
+/* Solid when it floats over a phone page, so the page's text never shows through the labels. */
+.obsidian-analytics-dashboard { --ad-rail-float: #efeff1; }
+.dark .obsidian-analytics-dashboard, .obsidian-analytics-dashboard.dark { --ad-rail-float: #161617; }
+/* The menu starts open with labels. Phones start with icons only, from the first paint, before the script has measured the width. */
+@container analytics-dashboard (max-width: 760px) {
+  .obsidian-analytics-dashboard .window[data-nav-default="true"] .rail { width: var(--rail-w-compact); background-color: transparent; box-shadow: none; transition: none; }
+  .obsidian-analytics-dashboard .window[data-nav-default="true"] .rail-label { opacity: 0; transition: none; }
+}
 .obsidian-analytics-dashboard .app-av { width: 22px; height: 22px; border-radius: 50%; font-size: 9px; }
 .obsidian-analytics-dashboard .app-badge-round {
   display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%;

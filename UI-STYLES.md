@@ -37,7 +37,7 @@ Skill files: [`.claude/skills/soham-ui/`](.claude/skills/soham-ui/) · screen re
 
 ## obsidian-dashboard
 
-A dashboard look based on [ObsidianUI](https://www.obsidianui.dev/components): an icon sidebar, KPI cards with rolling
+A dashboard look based on [ObsidianUI](https://www.obsidianui.dev/components): a sidebar that folds to icons, KPI cards with rolling
 numbers and sparklines, bar / area / donut / ranking / meter charts, a details panel that slides in from the right,
 dark mode and accent colours.
 

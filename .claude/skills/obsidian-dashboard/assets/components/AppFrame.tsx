@@ -89,7 +89,7 @@ export function AppFrame({ brand, nav, user, variant = "fill", badge, defaultAcc
   const [phase, setPhase] = useState<Phase>("in");
   const [panelOpen, setPanelOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(true); // starts hidden: most screens need the width
-  const [navOpen, setNavOpen] = useState(false);
+  const [navChoice, setNavChoice] = useState<boolean | null>(null); // null = default: open, except on phones
   const [accent, setAccentState] = useState<Accent>(defaultAccent);
   const [theme, setThemeState] = useState<Theme>("light");
   const [booted, setBooted] = useState(false);
@@ -104,6 +104,7 @@ export function AppFrame({ brand, nav, user, variant = "fill", badge, defaultAcc
   const layout = useRef({ overlay, compact });
   useEffect(() => { layout.current = { overlay, compact }; }, [overlay, compact]);
   const detailsVisible = !!shown && (overlay ? panelOpen : !collapsed);
+  const navOpen = navChoice ?? !compact;
   const navFloating = compact && navOpen;
 
   useEffect(() => {
@@ -119,7 +120,7 @@ export function AppFrame({ brand, nav, user, variant = "fill", badge, defaultAcc
   }, []);
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
-    if (layout.current.compact) setNavOpen(false);
+    if (layout.current.compact) setNavChoice(null);
   }, [path]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -144,7 +145,7 @@ export function AppFrame({ brand, nav, user, variant = "fill", badge, defaultAcc
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     if (e.key !== "Escape" || e.defaultPrevented) return;
     if (detailsVisible) hideDetails();
-    else if (navFloating) setNavOpen(false);
+    else if (navFloating) setNavChoice(null);
     else return;
     e.preventDefault();
   }
@@ -180,7 +181,7 @@ export function AppFrame({ brand, nav, user, variant = "fill", badge, defaultAcc
         style={{ "--accent": ACCENTS[accent].ui } as CSSProperties}
         onKeyDown={onKeyDown}
       >
-        <div className="window" data-panel-open={panelOpen} data-collapsed={!shown || collapsed} data-nav-open={navOpen}
+        <div className="window" data-panel-open={panelOpen} data-collapsed={!shown || collapsed} data-nav-open={navOpen} data-nav-default={navChoice === null}
           data-scrim={(overlay && panelOpen) || navFloating} data-booted={booted}>
           <nav id="app-nav" className="rail" aria-label="Main screens" data-expanded={navOpen}>
             <Link href={nav[0]?.href ?? "/"} className="rail-brand press" aria-label={`${brand.name} home`}>
@@ -213,7 +214,7 @@ export function AppFrame({ brand, nav, user, variant = "fill", badge, defaultAcc
           <main className="main" id="main">
             <header className="main-bar enter" style={{ "--i": 0 } as CSSProperties}>
               <button type="button" className="icon-btn press has-tip tip-below" data-tip={navOpen ? "Collapse menu" : "Expand menu"}
-                aria-label="Menu" aria-expanded={navOpen} aria-controls="app-nav" onClick={() => setNavOpen((o) => !o)}>
+                aria-label="Menu" aria-expanded={navOpen} aria-controls="app-nav" onClick={() => setNavChoice(!navOpen)}>
                 <PanelIcon side="left" open={navOpen} size={15} />
               </button>
               <span className="main-bar-title"><span key={title} className="swap-in">{title}</span></span>
@@ -234,7 +235,7 @@ export function AppFrame({ brand, nav, user, variant = "fill", badge, defaultAcc
 
           {shown && <DetailsPanel details={shown} phase={phase} open={panelOpen} visible={detailsVisible} panelRef={panelRef} hideRef={hideRef} onHide={hideDetails} />}
           <button type="button" className="scrim" aria-label="Close panel" tabIndex={-1} onMouseDown={(e) => e.preventDefault()}
-            onClick={() => { if (panelOpen) hideDetails(); if (layout.current.compact) setNavOpen(false); }} />
+            onClick={() => { if (panelOpen) hideDetails(); if (layout.current.compact) setNavChoice(null); }} />
         </div>
       </div>
     </FrameContext>

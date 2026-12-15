@@ -1,6 +1,6 @@
 ---
 name: obsidian-dashboard
-description: "Build or restyle a Next.js / React app in the ObsidianUI analytics-dashboard look: an icon sidebar that expands to labels, a quiet header bar, big page titles, soft grey cards, slot-machine rolling numbers, KPI cards with sparklines and change badges, stacked bar charts, smooth area/line charts, donut rings, ranked share bars, meters with a target tick, status pills, a right-hand details panel with an ask box, segmented tabs, light and dark themes and an accent colour picker, all animating in with a staggered entrance. Use it whenever the user says obsidian-dashboard, obsidian ui, obsidianui, the analytics dashboard look, 'like obsidianui.dev', or asks for a dashboard, admin panel, analytics page, back office, ERP/CRM screen or internal tool with charts, colours, graphs and smooth animations, or says their dashboard looks plain and wants it to look premium. Works in Next.js App Router with TypeScript; adapts to plain React. Skip it when the project already has its own design system or the user asks for a different look, and for marketing sites, landing pages and games."
+description: "Build or restyle a Next.js / React app in the ObsidianUI analytics-dashboard look: a sidebar with icons and labels that folds to icons, a quiet header bar, big page titles, soft grey cards, slot-machine rolling numbers, KPI cards with sparklines and change badges, stacked bar charts, smooth area/line charts, donut rings, ranked share bars, meters with a target tick, status pills, a right-hand details panel with an ask box, segmented tabs, light and dark themes and an accent colour picker, all animating in with a staggered entrance. Use it whenever the user says obsidian-dashboard, obsidian ui, obsidianui, the analytics dashboard look, 'like obsidianui.dev', or asks for a dashboard, admin panel, analytics page, back office, ERP/CRM screen or internal tool with charts, colours, graphs and smooth animations, or says their dashboard looks plain and wants it to look premium. Works in Next.js App Router with TypeScript; adapts to plain React. Skip it when the project already has its own design system or the user asks for a different look, and for marketing sites, landing pages and games."
 ---
 
 # obsidian-dashboard
@@ -148,7 +148,8 @@ Rules that keep charts in this look:
 
 - The frame responds to its **own width** (container queries), not the window: it works inside a panel or iframe.
 - Above 1180 px the details panel docks on the right; below, it slides over the page with a scrim.
-- Below 760 px the rail stays as icons and the menu button opens it with labels, floating over the page.
+- The sidebar starts open with labels; the menu button folds it to icons.
+- Below 760 px the rail starts as icons and the menu button opens it with labels, floating over the page.
 - Below 520 px (page width): metric cards go 2-up, cards stack, rows wrap their figure and buttons under the text,
   tabs wrap their labels, tables scroll inside their own box. Mark table columns that can go with `hide-sm`.
 - Escape closes the panel or the floating menu and returns focus to the button that opened it.
