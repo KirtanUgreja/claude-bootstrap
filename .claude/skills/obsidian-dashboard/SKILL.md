@@ -173,8 +173,11 @@ Rules that keep charts in this look:
 2. Open every route at about 1440 px and at 390 px. Check there is no sideways scroll:
    `document.documentElement.scrollWidth - innerWidth` must be 0, and nothing inside `main` should scroll sideways
    except tables.
-3. Wait about 2 seconds after load before judging a screenshot: numbers roll and charts grow in for ~1.5 s.
-4. Open a details panel, switch to dark mode, reload (dark must stay without a white flash), check the console has
+3. Check alignment by measuring (`getBoundingClientRect`), not by eye: the brand mark, menu icons and avatar share one
+   centre line; neighbouring cards have the same top and title height; figures, pills and buttons in a list sit in
+   straight columns from row to row. `app.css` handles all of this for the built-in parts, so check what you add.
+4. Wait about 2 seconds after load before judging a screenshot: numbers roll and charts grow in for ~1.5 s.
+5. Open a details panel, switch to dark mode, reload (dark must stay without a white flash), check the console has
    no errors.
 
 ## Credits

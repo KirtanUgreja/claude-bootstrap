@@ -20,6 +20,11 @@ body { background: #f6f6f7; -webkit-font-smoothing: antialiased; }
   background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 70%, white), color-mix(in oklab, var(--accent) 80%, black));
 }
 .obsidian-analytics-dashboard .app-mark { width: 30px; height: 30px; border-radius: 9px; font-size: 11px; }
+/* The 30px mark needs a 30px slot (ad.css has 21px, which pushes it right). Centred on the rail icons and on the header row. */
+.obsidian-analytics-dashboard .rail { padding-top: 7px; }
+.obsidian-analytics-dashboard .rail-brand, .obsidian-analytics-dashboard .rail-logo-custom { height: 30px; }
+.obsidian-analytics-dashboard .rail-logo-custom { width: 30px; }
+.obsidian-analytics-dashboard .rail-nav { margin-top: 16px; }
 .obsidian-analytics-dashboard .app-av { width: 22px; height: 22px; border-radius: 50%; font-size: 9px; }
 .obsidian-analytics-dashboard .app-badge-round {
   display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%;
@@ -69,7 +74,7 @@ body { background: #f6f6f7; -webkit-font-smoothing: antialiased; }
 .obsidian-analytics-dashboard .btn-quiet { background: none; box-shadow: none; color: var(--text-2); }
 .obsidian-analytics-dashboard .btn-quiet:not(:disabled):hover { background: var(--fill-1); color: var(--text); }
 .obsidian-analytics-dashboard .btn-danger { color: #fff; background-color: var(--danger); box-shadow: none; }
-.obsidian-analytics-dashboard .btn-details { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+.obsidian-analytics-dashboard .btn-details { display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none; }
 .obsidian-analytics-dashboard .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
 .obsidian-analytics-dashboard kbd { font-family: var(--mono-font); font-size: 11px; padding: 1px 5px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgb(var(--ad-ink) / .15); color: var(--text-3); }
 
@@ -95,7 +100,11 @@ body { background: #f6f6f7; -webkit-font-smoothing: antialiased; }
 .obsidian-analytics-dashboard .split > .card, .obsidian-analytics-dashboard .pad { padding: 16px 18px; }
 .obsidian-analytics-dashboard .split > aside { position: sticky; top: 12px; }
 @container page (max-width: 860px) { .obsidian-analytics-dashboard .split { grid-template-columns: minmax(0, 1fr); } .obsidian-analytics-dashboard .split > aside { position: static; } }
-.obsidian-analytics-dashboard .card + .card, .obsidian-analytics-dashboard .card + .table-wrap { margin-top: 7px; }
+.obsidian-analytics-dashboard :is(.stats, .card, .overview-grid) + .card, .obsidian-analytics-dashboard .card + .table-wrap { margin-top: 7px; }
+/* Side by side, the grid gap already spaces the cards; a margin would push the second one down. */
+.obsidian-analytics-dashboard :is(.overview-grid, .split) > .card + .card { margin-top: 0; }
+/* Same height with a legend, a unit or a link in it, so titles of neighbouring cards line up. */
+.obsidian-analytics-dashboard .card-head { min-height: 26px; }
 .obsidian-analytics-dashboard .section-title { margin: 22px 0 8px; font-size: 14.5px; font-weight: 600; color: rgb(var(--ad-ink) / .5); }
 .obsidian-analytics-dashboard .card .section-title:first-child { margin-top: 0; }
 .obsidian-analytics-dashboard .big { display: flex; align-items: baseline; gap: 6px; margin: 4px 0 6px; font-size: 32px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
@@ -123,7 +132,7 @@ body { background: #f6f6f7; -webkit-font-smoothing: antialiased; }
 .obsidian-analytics-dashboard .review-row.fresh { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--accent) 55%, transparent); }
 .obsidian-analytics-dashboard .review-row.rush-row { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--hold) 45%, transparent); }
 .obsidian-analytics-dashboard .review-row.late { box-shadow: inset 3px 0 0 var(--danger), inset 0 0 0 1px rgb(var(--ad-ink) / .03); }
-.obsidian-analytics-dashboard .row-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.obsidian-analytics-dashboard .row-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
 .obsidian-analytics-dashboard .row-fig { text-align: right; font-variant-numeric: tabular-nums; font-size: 14.5px; font-weight: 500; white-space: nowrap; }
 .obsidian-analytics-dashboard .row-fig small { display: block; font-size: 12px; font-weight: 400; color: var(--text-3); }
 .obsidian-analytics-dashboard .specs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
@@ -223,6 +232,9 @@ body { background: #f6f6f7; -webkit-font-smoothing: antialiased; }
   .obsidian-analytics-dashboard :is(.area-svg, .donut-seg, .meter-fill) { animation: none; }
 }
 
+/* One width for status pills in a list, so the figures before them stay in a straight column. */
+@container page (min-width: 520.02px) { .obsidian-analytics-dashboard .pr-row > .app-pill { min-width: 114px; justify-content: center; } }
+
 /* phones: rows wrap under their text, tabs scroll sideways instead of running off the screen */
 @container page (max-width: 520px) {
   .obsidian-analytics-dashboard .toolbar { flex-wrap: wrap; }
@@ -233,6 +245,6 @@ body { background: #f6f6f7; -webkit-font-smoothing: antialiased; }
   .obsidian-analytics-dashboard .pr-row .pill.app-pill { display: inline-flex; }
   .obsidian-analytics-dashboard .pr-row { flex-wrap: wrap; gap: 8px 12px; padding: 10px; }
   .obsidian-analytics-dashboard .pr-row .pr-text { flex: 1 1 calc(100% - 56px); min-width: 0; }
-  .obsidian-analytics-dashboard .pr-row .row-fig { margin-left: 52px; }
+  .obsidian-analytics-dashboard .pr-row > .app-badge-round ~ .row-fig { margin-left: 52px; }
   .obsidian-analytics-dashboard .pr-row .btn-details { margin-left: auto; }
 }

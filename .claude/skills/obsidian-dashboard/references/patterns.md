@@ -152,6 +152,9 @@ figure with an optional `<small>` under it), `row-acts` (buttons and pills, push
 An alert row: `<span className="status-dot" data-kind="bad"><Wallet size={16} /></span>` as the leading icon
 (`data-kind`: `open` blue, `ok` green, `bad` red, `review` amber, `merged` green).
 
+Keep columns straight: a status `Pill` in a `pr-row` gets one shared width from `app.css`, so `row-fig` before it lines up.
+When buttons in `row-acts` have different words per row, give them one `min-width` too.
+
 ## Table
 
 ```tsx

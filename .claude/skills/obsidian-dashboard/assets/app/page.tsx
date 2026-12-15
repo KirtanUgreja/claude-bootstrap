@@ -61,7 +61,7 @@ export default function Overview() {
         </section>
       </div>
 
-      <section className="card pad enter" style={{ "--i": 5, marginTop: 7 } as CSSProperties} aria-labelledby="h-cap">
+      <section className="card pad enter" style={{ "--i": 5 } as CSSProperties} aria-labelledby="h-cap">
         <header className="card-head"><h2 id="h-cap" className="card-title">This week</h2></header>
         <Meter label="Line capacity used" value={10400} max={12500} fmt={(v) => `${num(v)} kg`} warnAt={0.8} badAt={0.95} note="Amber above 80%: rush orders will push others late." />
         <Meter label="Sales target" value={6210000} max={7500000} target={7000000} fmt={lakh} />
